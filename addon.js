@@ -24,7 +24,12 @@ function run(){
   document.querySelectorAll('.ob-box').forEach(x=>{if(x.dataset.path!==path)x.remove()});
   if(main.querySelector('.ob-box'))return;
   if(path==='/ask'){main.querySelectorAll('.empty').forEach(x=>{const c=x.closest('.card');if(c)c.style.display='none'});box(main,'Ask a question','textarea','ask','Ask')}
-  if(path==='/support')box(main,'Optional gratuity (dollars)','number','tip','Continue to payment');
+  if(path==='/support'){
+    if(!document.getElementById('stripe-bb')){const s=document.createElement('script');s.id='stripe-bb';s.async=true;s.src='https://js.stripe.com/v3/buy-button.js';document.head.append(s)}
+    const d=el('div','','card ob-box');d.dataset.path=path;const b=document.createElement('stripe-buy-button');
+    b.setAttribute('buy-button-id','buy_btn_1UsQY5JfwVGDJmFvNHIBddUb');
+    b.setAttribute('publishable-key','pk_live_51UqUDaJfwVGDJmFvIOn1yazMxlRmIevUMOxVqGUtrbJhMNMmFBC87pF4YjLqklXHT1aNaFVAyQNyVgkWy06l6uhd006Js5E2iB');
+    d.append(b);main.append(d)}
   if(path==='/roads/report'){const d=el('div','','card ob-box');d.dataset.path=path;d.append(el('h3','Recent reports'));const a=el('a','My reports');a.href=API+'/account';d.append(a);main.append(d);
     call('reports').then(l=>l.slice(0,20).forEach(r=>d.append(el('p',`${r.type}: ${r.road} (${r.status})`)))).catch(()=>{})}
 }
